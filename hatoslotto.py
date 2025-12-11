@@ -1,10 +1,11 @@
 from Lotto import Lotto
-lotto_lista=[]
+
 def fajlbeolvasas():
+    lotto_lista=[]
     f=open("huzasok.txt", "r", encoding="utf-8")
-    f.readline
+    f.readline()
     adatok=f.readlines()
-    f.close
+    f.close()
 
     i=0
     while i<len(adatok):
@@ -13,14 +14,35 @@ def fajlbeolvasas():
         lotto_lista.append(adat)
         i+=1
         print(adat)
-fajlbeolvasas()
+    return lotto_lista
+
 
 
 def huzasok_szama(lotto_lista):
+    print(f"Húzások száma: {len(lotto_lista)}")
+
+
+
+def huzott_szamok_atlaga(lotto_lista):
+    atlag_lista=[]
+    szam=0
     i=0
     while i<len(lotto_lista):
-        huzasok=lotto_lista[i].szam
+        if lotto_lista[i].het=="42":
+            szam+=lotto_lista[i].szam
+            atlag_lista.append(lotto_lista[i])   
         i+=1
-    print(huzasok)
-    
-huzasok_szama()
+    atlag=szam/len(atlag_lista)
+    print(atlag)
+
+def legnagyobb_szam(lotto_lista):
+    allando=0
+    adat=0
+    i=0
+    while i<len(lotto_lista):
+        jelenleg=lotto_lista[i].szam
+        if jelenleg>allando:
+            allando=jelenleg
+            adat=i
+        i+=1
+    print(f"Az első legnagyobb kihúzott szám értéke: {lotto_lista[adat].ev}, {lotto_lista[adat].ev}-ben, a {lotto_lista[adat].het} héten húzták ki, ez volt a {lotto_lista[adat].huzas}. húzás.")

@@ -1,11 +1,10 @@
 import random
 def feladat2():
     lista=[]
-    for i in range(1, 8, 1):
+    for i in range(0, 8, 1):
         szam=random.randint(-100, 859)
         lista.append(szam)
-    print(lista)
-    #print("; ".join(lista))
+        print(f"{lista[i]}", end=';')
     return lista
 
 

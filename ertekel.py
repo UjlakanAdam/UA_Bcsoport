@@ -12,4 +12,3 @@ def feladat1():
         print("Köszönjük az értékelést!")
     print("\nI/C")
     print(f"Összefoglaló: '{nap}', '{ora}', '{szam} érték'")
-feladat1()
